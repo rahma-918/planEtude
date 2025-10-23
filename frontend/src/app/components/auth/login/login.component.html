@@ -1,0 +1,29 @@
+<div class="container">
+  <img src="assets/logo.png" alt="Logo Issat" class="logo">
+  <div class="login-card">
+    <h1 class="text-center fs-4 mb-3">Bienvenu(e)</h1>
+    <p class="text-center mb-4">Veuillez saisir vos paramètres d'accès à votre compte Issatso+ !</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <!-- Email avec icône intégrée -->
+      <div class="mb-3 input-wrapper">
+        <span class="icon-left"><i class="fa-regular fa-envelope"></i></span>
+        <input type="email" formControlName="email" class="form-control" placeholder="Adresse Email" required>
+      </div>
+
+      <!-- Mot de passe avec icône intégrée -->
+      <div class="mb-3 input-wrapper">
+        <span class="icon-left"><i class="fa-solid fa-lock"></i></span>
+        <input type="password" formControlName="password" class="form-control" placeholder="Mot de passe" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Se connecter</button>
+    </form>
+
+    <div class="login-footer">
+      <p>Mot de passe oublié? <a href="/forgotPassword">Cliquez ici.</a></p>
+      <hr>
+      <p>Vous n'avez pas de compte ? <a href="/register">S’inscrire</a></p>
+    </div>
+  </div>
+</div>

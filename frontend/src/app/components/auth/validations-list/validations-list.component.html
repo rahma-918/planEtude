@@ -1,0 +1,58 @@
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img class="logo" src="assets/logo.png" alt="ISSAT Logo" />
+    </div>
+    <nav class="menu">
+      <ul>
+        <li><i class="fa fa-home"></i> Accueil</li>
+        <li><i class="fa fa-bullhorn"></i> Actualités dérigés</li>
+        <li class="active"><i class="fa fa-list"></i> Plan d'Etude</li>
+        <li><i class="fa fa-calendar"></i> Emplois du temps</li>
+        <li><i class="fa fa-users"></i> Liste des groupes</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h2 class="title">Plan d'Etude</h2>
+
+    <div class="table-wrapper">
+      <table class="matiere-table">
+        <thead>
+          <tr>
+            <th>Matière</th>
+            <th>Filière</th>
+            <th>Responsable</th>
+            <th>Dernière mise à jour</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let ecue of ecues">
+            <td><a (click)="openDescriptif(ecue.id)" class="matiere-link">{{ ecue.matiere }}</a></td>
+            <td>{{ ecue.filiere }}</td>
+            <td>{{ ecue.responsable }}</td>
+            <td>{{ ecue.date_update }}</td>
+
+            <td>
+              <span [ngClass]="{
+                'valide': ecue.statut === 'Validé',
+                'attente': ecue.statut === 'En attente',
+                'revoir': ecue.statut === 'A revoir'
+              }">
+                {{ ecue.statut }}
+                <i *ngIf="ecue.statut === 'Validé'" class="fa fa-check-circle"></i>
+                <i *ngIf="ecue.statut === 'A revoir'" class="fa fa-search"></i>
+                <i *ngIf="ecue.statut === 'En attente'" class="fa fa-clock-o"></i>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+

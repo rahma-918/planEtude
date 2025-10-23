@@ -1,0 +1,106 @@
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img class="logo" src="assets/logo.png" alt="ISSAT Logo" />
+    </div>
+    <nav class="menu">
+      <ul>
+        <li><i class="fa fa-home"></i> Accueil</li>
+        <li><i class="fa fa-bullhorn"></i> Actualités dérigés</li>
+        <li class="active"><i class="fa fa-check-circle"></i> Plan d'Etude</li>
+        <li><i class="fa fa-calendar"></i> Emplois du temps</li>
+        <li><i class="fa fa-users"></i> Liste des groupes</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="plan-etude-container">
+      <h3>Plan d'Etude</h3>
+
+      <!-- Informations générales -->
+      <div class="info-card">
+        <h4>Informations Générales</h4>
+        <div class="grid-info">
+          <p><strong>Nom de matière :</strong> {{ ecue.titre }}</p>
+          <p><strong>UE :</strong> {{ ecue.ue }}</p>
+          <p><strong>Département :</strong> {{ ecue.departement }}</p>
+          <p><strong>Filière :</strong> {{ ecue.filiere }}</p>
+          <p><strong>Niveau :</strong> {{ ecue.niveau }}</p>
+          <p><strong>Semestre :</strong> {{ ecue.semestre }}</p>
+        </div>
+      </div>
+
+      <!-- Volume horaire -->
+      <div class="info-card">
+        <h4>Organisation pédagogique</h4>
+        <div class="grid-info">
+          <p><strong>Volume Cours :</strong> {{ ecue.hc }}h</p>
+          <p><strong>Volume TD :</strong> {{ ecue.htd }}h</p>
+          <p><strong>Volume TP :</strong> {{ ecue.htp }}h</p>
+          <p><strong>Type enseignement :</strong> 
+             {{ ecue.type_enseignements?.join(', ') }}
+          </p>
+
+        </div>
+      </div>
+
+      <!-- Evaluation -->
+      <div class="info-card">
+        <h4>Évaluation</h4>
+        <div class="grid-info">
+          <p><strong>Régime :</strong> {{ ecue.regime }}</p>
+          <p><strong>Coefficient matière :</strong> {{ ecue.coef_ecu }}</p>
+          <p><strong>Coefficient UE :</strong> {{ ecue.coef_ue }}</p>
+          <p><strong>Crédit matière :</strong> {{ ecue.credit_ecu }}</p>
+          <p><strong>Crédit UE :</strong> {{ ecue.credit_ue }}</p>
+          <p><strong>Méthode d'évaluation :</strong> {{ ecue.methode_eval }}</p>
+          <p><strong>Formule de moyenne :</strong> {{ ecue.moyenne_formula }}</p>
+        </div>
+      </div>
+
+      <!-- Descriptif -->
+      <div class="info-card">
+        <h4>Descriptif</h4>
+        <p>{{ ecue.descriptifs[0]?.contenu }}</p>
+      </div>
+
+      <!-- Objectif -->
+      <div class="info-card">
+        <h4>Objectif</h4>
+        <p>{{ ecue.objectifs[0]?.contenu }}</p>
+      </div>
+
+      <!-- Prérequis -->
+      <div class="info-card">
+        <h4>Prérequis</h4>
+        <p>{{ ecue.prerequis[0]?.contenu }}</p>
+      </div>
+
+      <!-- Commentaires existants -->
+
+<div class="validation-card">
+          <h4>Commentaires</h4>
+        <div class="comment" *ngFor="let comment of ecue.commentaires">
+          <div class="avatar" >
+            {{ getInitials(comment.auteur) }}
+          </div>
+          <div class="comment-content">
+            <p class="author">{{ comment.auteur }} <span class="date">- {{ comment.date | date:'dd MMM yyyy' }}</span></p>
+            <p class="text">{{ comment.contenu }}</p>
+          </div>
+        </div>
+  <textarea placeholder="Ajouter un commentaire si nécessaire..." [(ngModel)]="nouveauCommentaire"></textarea>
+  <div class="btns">
+    <button class="btn-comment" (click)="ajouterCommentaire()">Envoyer</button>
+  </div>
+</div>
+   <button class="btn-approve" (click)="validerEcue()">Valider</button>
+
+    </div>
+  </div>
+
+</div>
+

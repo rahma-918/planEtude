@@ -1,0 +1,121 @@
+/* Global layout */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+.logo{
+    margin-right: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: white;
+  color: black;
+  padding-top: 20px;
+}
+
+.sidebar .logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sidebar .logo img {
+  max-width: 100px;
+}
+
+.sidebar .menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar .menu ul li {
+  padding: 12px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+
+.sidebar .menu ul li:hover,
+.sidebar .menu ul li.active {
+  background-color: #628dce;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  background-color: #F5F5F5;
+  padding: 30px;
+}
+
+.main-content h2 {
+  display: block;
+  width: 100%;
+  background-color: white;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 40px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.table-wrapper {
+  background-color: white;
+  padding: 15px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.matiere-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.matiere-table th,
+.matiere-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+}
+
+.matiere-table th {
+  background-color: #f2f2f2;
+}
+
+.matiere-link {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.matiere-link:hover {
+  text-decoration: underline;
+}
+
+/* Statut styles */
+.valide {
+  color: green;
+  font-weight: bold;
+}
+
+.revoir {
+  color: #007bff;
+  font-weight: bold;
+}
+
+.attente {
+  color: orange;
+  font-weight: bold;
+}
+
+.fa {
+  margin-left: 5px;
+}

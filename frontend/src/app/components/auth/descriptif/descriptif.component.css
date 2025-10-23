@@ -1,0 +1,325 @@
+/* Global layout */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+.logo{
+    margin-right: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: white;
+  color: black;
+  padding-top: 20px;
+}
+
+.sidebar .logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sidebar .logo img {
+  max-width: 100px;
+}
+
+.sidebar .menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar .menu ul li {
+  padding: 12px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+
+.sidebar .menu ul li:hover,
+.sidebar .menu ul li.active {
+  background-color: #628dce;
+}
+.main-content {
+  flex: 1;
+  background-color: #F5F5F5;
+  padding: 30px;
+}
+.plan-etude-container {
+  background: #F5F5F5;
+  padding-top: 20px;
+  padding-left: 60px;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+}
+
+h3 {
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.plan-etude-container h3 {
+  display: block;
+  width: 100%;
+  background-color: white;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 40px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 30px;
+}
+.full-width {
+  grid-column: span 4; 
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 15px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border: 1.8px solid #bbb;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  color: #333;
+  outline-offset: 2px;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+textarea {
+height: 200px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+  border-color: #5A8DEE;
+  box-shadow: 0 0 8px 2px rgba(90, 141, 238, 0.3);
+  outline: none;
+}
+
+
+/* Placeholder plus doux */
+input::placeholder,
+textarea::placeholder {
+  color: #999;
+  font-style: italic;
+  opacity: 1; /* pour uniformité */
+}
+
+/* Optionnel : curseur pointer sur certains inputs si tu veux */
+input[type="text"],
+input[type="number"],
+textarea {
+  cursor: text;
+}
+
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.radio-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.checkbox-group label {
+  font-weight: normal;
+}
+
+
+.full-width {
+  grid-column: span 2;
+}
+
+.comments-section {
+  margin-top: 30px;
+  display: block;
+  width: 100%;
+  background: #fff;
+  padding: 20px 25px;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.comments-section h4 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #333;
+  border-bottom: 2px solid #5A8DEE;
+  padding-bottom: 8px;
+}
+
+.comment {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  background: #e1eaff;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 8px rgba(90,141,238,0.15);
+  transition: background-color 0.3s ease;
+}
+.avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: rgb(116, 118, 211);
+  font-weight: 700;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.comment-content {
+  flex-grow: 1;
+}
+
+.comment-content .author {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1e2a38;
+  margin-bottom: 6px;
+}
+
+.comment-content .date {
+  font-weight: 400;
+  font-size: 12px;
+  color: #8a99a6;
+  margin-left: 8px;
+}
+
+.comment-content .text {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #4a4a4a;
+}
+
+/* Formulaire commentaire */
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.comment-form textarea {
+  resize: vertical;
+  min-height: 70px;
+  padding: 10px 15px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  transition: border-color 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.comment-form textarea:focus {
+  outline: none;
+  border-color: #5A8DEE;
+  box-shadow: 0 0 6px #5A8DEEaa;
+}
+
+.comment-form .btn-envoyer {
+  align-self: flex-end;
+  padding: 10px 25px;
+  background-color: #5A8DEE;
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.comment-form .btn-envoyer:hover {
+  background-color: #3f6cd9;
+}
+
+
+.btn-envoyer {
+  margin-top: 15px;
+  width: 100px;
+  padding: 8px 15px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-envoyer:hover {
+  background: #125aa0;
+}
+
+.form-group.full-width {
+  margin-bottom: 20px; /* augmente cet espace selon besoin */
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.addComment {
+  height: 100px;
+}
+
+::ng-deep .custom-swal-popup {
+  width: 350px !important;
+  font-size: 14px !important;
+  padding: 1rem !important;
+  border-radius: 0%;
+}
+
+::ng-deep .swal2-confirm.custom-swal-confirm-button {
+  border-radius: 0 !important;
+  background-color: #336b9b; /* Couleur personnalisée (optionnelle) */
+  color: white;              /* Couleur du texte */
+  padding: 8px 20px;         /* Optionnel */
+  font-weight: bold;
+}

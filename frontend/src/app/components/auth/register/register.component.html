@@ -1,0 +1,56 @@
+<div class="container">
+  <img src="assets/logo.png" alt="Logo Issat" class="logo">
+  <div class="login-card">
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+        <!-- cin avec icône intégrée -->
+      <div class="mb-3 input-wrapper">
+        <span class="icon-left"><i class="fa-regular fa-user"></i></span>
+        <input type="text" formControlName="cin" class="form-control" placeholder="Cin" required>
+      </div>
+
+        <!-- name avec icône intégrée -->
+      <div class="mb-3 input-wrapper">
+        <span class="icon-left"><i class="fa-solid fa-user-tag"></i></span>
+        <input type="text" formControlName="name" class="form-control" placeholder="Name" required>
+      </div>
+
+      <!-- Email avec icône intégrée -->
+      <div class="mb-3 input-wrapper">
+        <span class="icon-left"><i class="fa-regular fa-envelope"></i></span>
+        <input type="email" formControlName="email" class="form-control" placeholder="Adresse Email" required>
+      </div>
+
+      <!-- Mot de passe avec icône intégrée -->
+      <div class="mb-3 input-wrapper">
+        <span class="icon-left"><i class="fa-solid fa-lock"></i></span>
+        <input type="password" formControlName="password" class="form-control" placeholder="Mot de passe" required>
+      </div>
+
+     <!-- Mot de passe avec icône intégrée -->
+      <div class="mb-3 input-wrapper">
+        <span class="icon-left"><i class="fa-solid fa-lock"></i></span>
+        <input type="password" formControlName="confirmPassword" class="form-control" placeholder="Confirmez votre nouveau mot de passe" required>
+      </div>
+
+      <!-- Rôle avec icône et liste déroulante -->
+<div class="mb-3 input-wrapper">
+  <select formControlName="role" class="form-control" required>
+    <option value="" disabled selected>Sélectionnez un rôle</option>
+    <option value="Chef departement">Chef de département</option>
+    <option value="responsable">Enseignant responsable</option>
+    <option value="validateur">Enseignant validateur</option> 
+  </select>
+</div>
+
+
+
+      <button type="submit" class="btn btn-primary">S'inscrire</button>
+    </form>
+
+    <div class="login-footer">
+      <p>Vous avez déjà un compte ? <a href="/login">Se connecter</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,177 @@
+<div class="layout">
+      <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img class="logo" src="assets/logo.png" alt="ISSAT Logo" />
+    </div>
+    <nav class="menu">
+      <ul>
+        <li><i class="fa fa-home"></i> Accueil</li>
+        <li><i class="fa fa-bullhorn"></i> Actualités dérigés</li>
+        <li class="active"><i class="fa fa-list"></i> Plan d'Etude</li>
+        <li><i class="fa fa-calendar"></i> Emplois du temps</li>
+        <li><i class="fa fa-users"></i> Liste des groupes</li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main-content">
+        <div class="plan-etude-container">
+      <h3>Plan d'étude</h3>       
+
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Nom de matière :</label>
+      <input type="text" [(ngModel)]="ecue.titre" name="titre" />
+    </div>
+
+    <div class="form-group">
+      <label>UE :</label>
+      <input type="text" [(ngModel)]="ecue.ue" name="ue" />
+    </div>
+
+    <div class="form-group">
+      <label>Département :</label>
+      <input type="text" [(ngModel)]="ecue.departement" name="departement" />
+    </div>
+
+    <div class="form-group">
+      <label>Filière :</label>
+      <input type="text" [(ngModel)]="ecue.filiere" name="filiere" />
+    </div>
+        <div class="form-group">
+      <label>Niveau :</label>
+      <input type="text" [(ngModel)]="ecue.niveau" name="filiere" />
+    </div>
+
+        <div class="form-group">
+      <label>Semestre :</label>
+      <input type="text" [(ngModel)]="ecue.semestre" name="semestre" />
+    </div>
+
+    <div class="form-group">
+      <label>Volume horaire cours :</label>
+      <input type="number" [(ngModel)]="ecue.hc" name="hc" />
+    </div>
+
+    <div class="form-group">
+      <label>Volume horaire TD :</label>
+      <input type="number" [(ngModel)]="ecue.htd" name="htd" />
+    </div>
+
+    <div class="form-group">
+      <label>Volume horaire TP :</label>
+      <input type="number" [(ngModel)]="ecue.htp" name="htp" />
+    </div>
+
+<div class="form-group">
+  <label>Type d'enseignement :</label>
+  <div class="checkbox-group">
+<label>
+  <input type="checkbox" [(ngModel)]="ecue.typeCours" name="typeCours" /> Cours
+</label>
+<label>
+  <input type="checkbox" [(ngModel)]="ecue.typeTD" name="typeTD" /> TD
+</label>
+<label>
+  <input type="checkbox" [(ngModel)]="ecue.typeTP" name="typeTP" /> TP
+</label>
+  </div>
+</div>
+
+
+    <div class="form-group">
+      <label>Régime :</label>
+      <div class="radio-group">
+        <label><input type="radio" name="regime" value="CC" [checked]="ecue.regime === 'CC'" /> CC</label>
+        <label><input type="radio" name="regime" value="Mixte" [checked]="ecue.regime === 'Mixte'" /> Mixte</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Coefficient matière :</label>
+      <input type="number" [(ngModel)]="ecue.coef_ecu" name="coef_ecu" />
+    </div>
+
+     <div class="form-group">
+      <label>Coefficient UE :</label>
+      <input type="number" [(ngModel)]="ecue.coef_ue" name="coef_ue" />
+    </div>
+
+    <div class="form-group">
+      <label>Credit matière :</label>
+      <input type="number" [(ngModel)]="ecue.credit_ecu" name="credit_ecu" />
+    </div>
+
+      <div class="form-group">
+      <label>Credit UE :</label>
+      <input type="number" [(ngModel)]="ecue.credit_ue" name="credit_ue" />
+    </div>
+
+    <div class="form-group">
+      <label>Méthode d'évaluation :</label>
+      <input type="text" [(ngModel)]="ecue.methode_eval" name="methode_eval" />
+    </div>
+
+    <div class="form-group">
+      <label>Formule du moyenne :</label>
+      <input type="text" [(ngModel)]="ecue.moyenne_formula" name="moyenne_formula" />
+    </div>
+
+
+
+  </div>
+
+    <div class="form-group full-width">
+    <label>Les Prérequis du Matière :</label>
+    <textarea placeholder="Rédigez un texte de 30 à 50 mots présentant les Prerequis ..." [(ngModel)]="ecue.prerequis[0].contenu" name="prerequis"></textarea>
+  </div>
+
+    <div class="form-group full-width">
+    <label>Les Objectif du Matière :</label>
+    <textarea placeholder="Rédigez un texte de 30 à 50 mots présentant l'objectif du matière' ..." [(ngModel)]="ecue.objectifs[0].contenu" name="objectif"></textarea>
+    </div>
+
+  <div class="form-group full-width">
+    <label>Le Descriptif du Matière :</label>
+    <textarea placeholder="Rédigez un texte de 60 à 100 mots présentant le contenu du matière ..." [(ngModel)]="ecue.descriptifs[0].contenu" name="descriptif"></textarea>
+</div>
+
+
+<!-- Zone commentaires -->
+<div class="comments-section">
+  <h4>Commentaires</h4>
+
+  <!-- Boucle sur les commentaires -->
+  <div class="comment" *ngFor="let comment of ecue.commentaires">
+    <div class="avatar">
+      {{ getInitials(comment.auteur) }}
+    </div>
+    <div class="comment-content">
+      <p class="author">
+        {{ comment.auteur }} 
+        <span class="date">- {{ comment.date | date:'dd MMMM yyyy' }}</span>
+      </p>
+      <p class="text">{{ comment.contenu }}</p>
+    </div>
+  </div>
+
+  <!-- Formulaire ajout commentaire -->
+  <form class="comment-form" (ngSubmit)="ajouterCommentaire()" #commentForm="ngForm">
+    <textarea 
+      class="addComment" 
+      placeholder="Écrire un commentaire..." 
+      name="newComment" 
+      [(ngModel)]="nouveauCommentaire"
+      required>
+    </textarea>
+    <button type="submit" class="btn-envoyer" [disabled]="!commentForm.form.valid">Envoyer</button>
+  </form>
+</div>
+
+  <button class="btn-envoyer" (click)="onSubmit()">Envoyer</button>
+</div>
+
+  </div>
+
+
+</div>
